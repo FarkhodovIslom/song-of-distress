@@ -1,0 +1,46 @@
+# Song of Distress — Xususiyatlar spetsifikatsiyasi
+
+- **O'yin ichidagi nomi:** `Song of Distress`
+- **Proshivka sarlavhasi (lor):** `Nythera`
+- **Slot:** Operatsion tizim (OS)
+- **Yadro:** `Militech Canto Mk.6`
+- **Holat:** xususiyatlar qat'iy belgilangan
+
+## Asosiy parametrlar
+
+| Parametr | Qiymati | Izoh |
+| --- | --- | --- |
+| Sozlash (Overclock) | Ha | Yadrodan meros qolgan |
+| Asosiy RAM | 16 | Implantlar va perks hisobga olinmaydi |
+| Skript uyalari | 10 | O'rnatilgan skript hisobga olinmaydi |
+| O'rnatilgan skript | `Blackwall Gateway` | Blackwall sun'iy intellekti |
+| Implantlardan RAM masshtabi | `×2` | Faqat implantlarning RAMga asosiy qo'shishi ikki barobar oshiriladi |
+| Implant limitiga bonus | `×2` eng yuqori darajali Berserk / Sandevistan | 2.x versiyasidagi standart OS bonusidan hisoblanadi |
+
+## Passivlar va qayta tiklanish
+
+| Mexanika | Faollashtirish sharti | Ta'sir | TK |
+| --- | --- | --- | --- |
+| Past RAM | Joriy RAM 5 dan kam | Skript yuborish tezligi `+270%` | Yo'q (progam asosida) |
+| Blackwall RAM qaytarishi | `Blackwall Gateway` tomonidan o'ldirilgan dushman | Yuborishda sarflangan RAMning `90%` qaytariladi | Yo'q |
+| Ikki skript | Oddiy skriptni o'tkazish (`Blackwall Gateway` emas) | Tasodifiy o'rnatilgan skriptni yuborish `25%` ehtimoli (`Blackwall Gateway` dan bundan mustasna); proc takroriy proc chaqirmaydi | `45 s` |
+| Favqulodda "Sinaps yonishi" | V ning HPsi tanqidchi mavjud bo'lganda kritik darajaga tushsa | Tanqidchiga darhol avto-o'tkazish "Sinaps yonishi" | `55 s` |
+| `Blackwall Contagion` | `Blackwall Gateway` orqali o'ldirish | `5 m` radiusda, `5` tagacha nishonga tarqaladi; har bir sakrash RAM sarflaydi | `120 s` |
+| Favqulodda "So'kilish" | V ning aniqlanishi 50% dan oshsa | Aynan `1` ta aniqlayotgan dushmanga avto-o'tkazish "So'kilish" | `125 s` |
+| `Dead Man's Switch` | V o'ladi → "Ikkinchi yurak" bilan tirilish | `0.4–0.6 s` kechikish → Kerenzikov ta'siri (va uning TK) → `50 m` bo'ylab hujum qilayotgan dushmanlarga `Blackwall Gateway` to'lqini | `150 s` |
+
+## `Dead Man's Switch` uchun qat'iy shartlar
+
+1. "Ikkinchi yurak" va istalgan darajadagi Kerenzikov o'rnatilgan bo'lishi kerak.
+2. "Ikkinchi yurak", Kerenzikov va o'zi passivi TK da bo'lmasligi kerak.
+3. Juftlikdagi implantlardan biri yetishmasa, passiv to'liq o'chiriladi.
+4. `150 s` TK zanjir boshlanishida, `Blackwall Gateway` to'lqinidan oldin yechib olinadi.
+5. Nishonlar faqat V ga qarshi jang qilayotgan dushman NPC lar, `50 m` radiusida (fuqarolar va tasodifiy piyodalarsiz).
+
+## Kod uchun chegaraviy holatlar
+
+- **`90%` ni yaxlitlash:** amaliy sarfning snapshotidan `Floor(spentRam * 0.9)` hisoblash.
+- **`Blackwall Contagion` ni to'xtatish:** RAM yetmasa, zanjirni uzib, resursni manfiy qiymatga tushirmaslik.
+- **Tasodifiy skript uchun uyalar:** faqat dekka o'rnatilgan skriptlarni o'qish va zarb (roll) tashlanishidan oldin `Blackwall Gateway` ni chetlab o'tish.
+- **Rushsiz Kerenzikov:** vaqt sekinlashuvini majburiy ravishda qo'llash va implantning oddiy TK sini alohida ishga tushirish.
+- **TK taymerlari:** o'yin vaqtiga bog'lab, saqlash/yuklash qayta tiklanishni qayta o'rnatmasligi kerak.
