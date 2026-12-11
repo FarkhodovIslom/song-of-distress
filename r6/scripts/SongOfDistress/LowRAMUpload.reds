@@ -7,27 +7,9 @@ private func HasLowRAMUploadBoost(player: wref<PlayerPuppet>) -> Bool {
 
   let pools = GameInstance.GetStatPoolsSystem(player.GetGame());
   let owner = Cast<StatsObjectID>(player.GetEntityID());
-  if !pools.HasActiveStatPool(owner, gamedataStatPoolType.Memory)
-    || pools.GetStatPoolValue(owner, gamedataStatPoolType.Memory, false) >= 5.0 {
-    return false;
-  };
-
-  let equipment = EquipmentSystem.GetData(player);
-  if !IsDefined(equipment) {
-    return false;
-  };
-
-  let area = gamedataEquipmentArea.SystemReplacementCW;
-  let slots = equipment.GetNumberOfSlots(area, true);
-  let index = 0;
-  while index < slots {
-    let item = equipment.GetItemInEquipSlot(area, index);
-    if ItemID.IsValid(item) && ItemID.GetTDBID(item) == t"Items.SongOfDistress" {
-      return true;
-    };
-    index += 1;
-  };
-  return false;
+  return pools.HasActiveStatPool(owner, gamedataStatPoolType.Memory)
+    && pools.GetStatPoolValue(owner, gamedataStatPoolType.Memory, false) < 5.0
+    && HasSongOfDistressEquipped(player);
 }
 
 @wrapMethod(BaseScriptableAction)
