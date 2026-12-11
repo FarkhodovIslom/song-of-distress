@@ -1,0 +1,26 @@
+SongOfDistress.EmergencyMemoryWipe:
+  $base: QuickHack.MemoryWipeLvl3Hack
+  instigatorPrereqs:
+    - !remove QuickHack.BaseMemoryWipeHack_inline0
+  startEffects:
+    - !remove QuickHack.BaseMemoryWipeHack_inline1
+
+SongOfDistress.EmergencyMemoryWipeCooldown:
+  $type: gamedataStatusEffect_Record
+  duration: SongOfDistress.EmergencyMemoryWipeCooldownDuration
+  maxStacks: RTDB.StatusEffect_inline0
+  statusEffectType: BaseStatusEffectTypes.Misc
+  dynamicDuration: false
+  isAffectedByTimeDilationNPC: false
+  isAffectedByTimeDilationPlayer: false
+  removeAllStacksWhenDurationEnds: true
+  savable: true
+
+SongOfDistress.EmergencyMemoryWipeCooldownDuration:
+  $type: gamedataStatModifierGroup_Record
+  statModsLimit: -1
+  statModifiers:
+    - $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.MaxDuration
+      value: 125.0
