@@ -1,52 +1,54 @@
-# Song of Distress · Песнь Бедствия
+# Song of Distress
 
-Культовая кибердека для **Cyberpunk 2077: Phantom Liberty**. `Song of Distress` занимает слот операционной системы, использует ядро **Militech Canto Mk.6** и работает под прошивкой **Nythera**. В игре дека доступна как отдельный предмет.
+[Русская версия](README_RU.md)
 
-<img src="icon.png" width="420" alt="Кибердека Nythera в чёрном корпусе с красной подсветкой" />
+Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Liberty**. Built on a **Militech Canto Mk.6** core, it runs **Nythera** firmware and installs in the Operating System slot as a separate item.
 
-**Статус:** прототип для Cyberpunk 2077 **2.31 на ПК**. Идёт игровая проверка.
+<img src="icon.png" width="420" alt="The Nythera cyberdeck in a black case with red lighting" />
 
-## Что есть в сборке
+**Status:** PC prototype for Cyberpunk 2077 **2.31**. In-game testing is ongoing.
 
-| Параметр | Значение |
+## Current build
+
+| Feature | Value |
 | --- | --- |
-| Уровень деки | 5++ |
-| Базовая RAM | 16 |
-| Слоты скриптов | 10 свободных плюс встроенный `Blackwall Gateway` |
-| Разгон (Overclock) | Доступен после открытия штатного перка |
-| RAM от имплантов | Удваиваются постоянные положительные прибавки к максимуму RAM |
-| Оформление | Своя иконка. Имя в субтитрах — `Nythera "Song of Distress"` |
+| Cyberdeck tier | 5++ |
+| Base RAM | 16 |
+| Quickhack slots | 10 free slots plus the built-in `Blackwall Gateway` |
+| Overclock | Requires the standard Overclock perk |
+| Cyberware RAM | Doubles permanent positive bonuses to maximum RAM from equipped implants |
+| Presentation | Custom inventory icon and the subtitle label `Nythera "Song of Distress"` |
 
-Удвоение действует, пока дека экипирована. Например, Ex-Disk 5++ даёт **+12 RAM** вместо **+6**. Собственные 16 RAM деки, перки, штрафы и временные эффекты учитываются по обычным правилам.
+The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 16 RAM, perks, penalties, and temporary effects follow normal game rules.
 
-`Blackwall Gateway` пока работает по правилам Canto. Ускорение скриптов при низкой RAM, возврат RAM за убийство, двойной скрипт, аварийные пассивки и бонус к лимиту имплантов описаны в ТЗ и ещё не входят в сборку.
+`Blackwall Gateway` currently uses the standard Canto behavior. The low-RAM upload bonus, RAM refunds on kills, double quickhacks, emergency passives, and the cyberware capacity bonus are covered in the specification and are not part of this build yet.
 
-## Установка
+## Installation
 
-Нужны **Cyberpunk 2077 2.31**, **Phantom Liberty** и совместимые с 2.31 версии [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases) и [redscript](https://github.com/jac3km4/redscript/releases). Для выдачи деки через консоль понадобится [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases).
+You need **Cyberpunk 2077 2.31**, **Phantom Liberty**, and versions of [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases), and [redscript](https://github.com/jac3km4/redscript/releases) that support 2.31. Install [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases) to obtain the deck from the console.
 
-1. Закройте игру.
-2. Скопируйте папки `archive` и `r6` из репозитория в корневую папку игры, объединив их с существующими.
-3. Запустите игру и загрузите сохранение. Откройте консоль CET и выполните:
+1. Close the game.
+2. Copy the `archive` and `r6` folders into the game directory and merge them with the existing folders.
+3. Start the game and load a save. Open the CET console and run:
 
    ```lua
    Game.AddToInventory("Items.SongOfDistress", 1)
    ```
 
-4. Установите **Song of Distress** у рипера в слот операционной системы.
+4. Visit a ripperdoc and install **Song of Distress** in the Operating System slot.
 
-## Исходники
+## Source files
 
-- [Записи деки и слотов](r6/tweaks/SongOfDistress) для TweakXL.
-- [Скрипты мода](r6/scripts/SongOfDistress) для обработки слотов, RAM и субтитров.
-- [Иконки, атлас и локализация](assets/wolvenkit) для WolvenKit. Готовый архив находится в [archive/pc/mod](archive/pc/mod).
+- [TweakXL records](r6/tweaks/SongOfDistress) define the deck and its attachment slots.
+- [redscript files](r6/scripts/SongOfDistress) handle slots, RAM, and subtitles.
+- [WolvenKit assets](assets/wolvenkit) contain the icons, atlas, and localization. The packed archive is in [archive/pc/mod](archive/pc/mod).
 
-WolvenKit нужен для редактирования и сборки ресурсов. Для установки готового архива он не требуется.
+WolvenKit is used to edit and build these assets. The packed archive is ready to install.
 
-## Спецификация
+## Specification
 
-[Русский](docs/SPECS_RU.md) · [English](docs/SPECS.md) · [O‘zbekcha](docs/SPECS_UZ.md)
+[English](docs/SPECS.md) · [Русский](docs/SPECS_RU.md) · [O‘zbekcha](docs/SPECS_UZ.md)
 
-## Лицензия
+## License
 
 [MIT](LICENSE)
