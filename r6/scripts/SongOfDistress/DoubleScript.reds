@@ -77,7 +77,7 @@ private func GetTargetQuickhacks(player: wref<PlayerPuppet>, target: wref<GameOb
   return result;
 }
 
-private func CanApplyDoubleScript(action: ref<ScriptableDeviceAction>, player: wref<PlayerPuppet>, target: wref<GameObject>) -> Bool {
+public func CanApplyInstantQuickhack(action: ref<ScriptableDeviceAction>, player: wref<PlayerPuppet>, target: wref<GameObject>) -> Bool {
   if !action.IsPossible(target) || !action.IsVisible(player) {
     return false;
   };
@@ -92,7 +92,7 @@ private func CanApplyDoubleScript(action: ref<ScriptableDeviceAction>, player: w
   let targetPrereqs: array<wref<ObjectActionPrereq_Record>>;
   record.TargetActivePrereqs(targetPrereqs);
   for prereq in targetPrereqs {
-    // The second script shares the original upload. Every other target requirement still applies.
+    // Instant uploads share the target with any ongoing upload. Keep the other target requirements.
     if IsDefined(prereq) && prereq.GetID() != t"Prereqs.QuickHackUploadingPrereq" {
       let conditions: array<wref<IPrereq_Record>>;
       prereq.FailureConditionPrereq(conditions);
@@ -144,7 +144,7 @@ private func SelectDoubleScript(player: wref<PlayerPuppet>, deck: ItemID, target
           if installedRecord.Priority() >= targetRecord.Priority() {
             action.SetObjectActionID(installedRecord.GetID());
           };
-          if CanApplyDoubleScript(action, player, target) {
+          if CanApplyInstantQuickhack(action, player, target) {
             ArrayPush(candidates, action);
             ArrayPush(seen, name);
           };
