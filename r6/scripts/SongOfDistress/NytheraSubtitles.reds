@@ -17,7 +17,7 @@ private final func SpawnDialogLine(const lineData: script_ref<scnDialogLineData>
       let equipment = EquipmentSystem.GetData(player);
       if IsDefined(equipment) && ItemID.GetTDBID(equipment.GetActiveItem(gamedataEquipmentArea.SystemReplacementCW)) == t"Items.SongOfDistress" {
         let nytheraLine = Deref(lineData);
-        nytheraLine.speakerName = "Nythera";
+        nytheraLine.speakerName = "Nythera \"Song of Distress\"";
         wrappedMethod(nytheraLine);
         return;
       };
