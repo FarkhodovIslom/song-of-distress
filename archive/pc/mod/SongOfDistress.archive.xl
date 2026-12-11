@@ -1,0 +1,4 @@
+localization:
+  onscreens:
+    en-us: song_of_distress\localization\en-us.json
+    ru-ru: song_of_distress\localization\ru-ru.json

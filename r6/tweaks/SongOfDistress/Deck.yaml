@@ -1,0 +1,24 @@
+Items.SongOfDistress:
+  $base: Items.HauntedCyberdeck_LegendaryPlusPlus
+  displayName: LocKey#SongOfDistress_Name
+  localizedDescription: LocKey#SongOfDistress_Firmware
+  blueprint: SongOfDistress.DeckBlueprint
+  icon:
+    atlasResourcePath: song_of_distress\ui\deck.inkatlas
+    atlasPartName: deck
+  OnEquip:
+    - !remove Items.HauntedCyberdeck_LegendaryPlusPlus_inline2
+    - !append SongOfDistress.DeckStats
+
+SongOfDistress.DeckStats:
+  $base: Items.HauntedCyberdeck_LegendaryPlusPlus_inline2
+  stats:
+    - !remove Items.HauntedCyberdeck_LegendaryPlusPlus_inline3
+    - !append SongOfDistress.BaseRAM
+
+SongOfDistress.BaseRAM:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Memory
+  modifierType: Additive
+  value: 16.0
+

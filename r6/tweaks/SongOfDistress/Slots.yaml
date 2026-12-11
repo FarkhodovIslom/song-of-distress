@@ -1,0 +1,26 @@
+SongOfDistress.DeckBlueprint:
+  $type: gamedataItemBlueprint_Record
+  rootElement: SongOfDistress.DeckSlots
+
+SongOfDistress.DeckSlots:
+  $base: Items.CyberdeckBlueprint8Slots_inline0
+  childElements:
+    - !append SongOfDistress.Program9
+    - !append SongOfDistress.Program10
+    - !append SongOfDistress.Program11
+
+SongOfDistress.Program$(number):
+  $instances:
+    - { number: 9 }
+    - { number: 10 }
+    - { number: 11 }
+  $base: Items.CyberdeckBlueprint8Slots_inline8
+  slot: AttachmentSlots.SongOfDistressProgram$(number)
+
+AttachmentSlots.SongOfDistressProgram$(number):
+  $instances:
+    - { number: 9 }
+    - { number: 10 }
+    - { number: 11 }
+  $base: AttachmentSlots.CyberdeckProgram8
+  entitySlotName: SongOfDistressProgram$(number)
