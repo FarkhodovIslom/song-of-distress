@@ -25,7 +25,7 @@
 | Blackwall RAM Return | Enemy killed by `Blackwall Gateway` | Returns `90%` of the RAM spent on the cast | None |
 | Double Script | Casting a regular script (not `Blackwall Gateway`) | `25%` chance to send a random installed script (except `Blackwall Gateway`); the proc does not trigger another proc | `45 s` |
 | Emergency "Synapse Burnout" | V's HP drops to critical with a valid attacker | Instant auto-cast of "Synapse Burnout" on the attacker | `55 s` |
-| `Blackwall Contagion` | Kill via `Blackwall Gateway` | Spreads within a `5 m` radius, up to `5` targets; each jump costs RAM | `120 s` |
+| `Blackwall Contagion` | Kill via `Blackwall Gateway` | Spreads within a `15 m` radius, up to `5` targets; each jump costs RAM | `120 s` |
 | Emergency "Memory Wipe" | V's detection exceeds 50% | Auto-casts "Memory Wipe" on exactly `1` detecting enemy | `125 s` |
 | `Dead Man's Switch` | V dies → revived by "Second Heart" | `0.4–0.6 s` delay → Kerenzikov effect (and its CD) → `Blackwall Gateway` wave across `50 m` hitting attacking enemies | `150 s` |
 

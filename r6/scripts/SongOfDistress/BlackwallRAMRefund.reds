@@ -1,41 +1,35 @@
 module SongOfDistress
 
+public class BlackwallGatewayCast extends IScriptable {
+  public let actionID: TweakDBID;
+  public let player: wref<PlayerPuppet>;
+  public let target: wref<NPCPuppet>;
+  public let refund: Int32;
+}
+
 @addField(BaseScriptableAction)
 private let m_songOfDistressRAMSpent: Float;
 
 @addField(NPCPuppet)
-public let m_songOfDistressPendingRefund: Int32;
+public let m_songOfDistressPendingGateway: ref<BlackwallGatewayCast>;
 
 @addField(NPCPuppet)
-public let m_songOfDistressRefundExpiresAt: Float;
+public let m_songOfDistressGatewayExpiresAt: Float;
 
 @addField(NPCPuppet)
-public let m_songOfDistressPreparingRefund: Int32;
+public let m_songOfDistressPreparingGateway: ref<BlackwallGatewayCast>;
 
 @addField(NPCPuppet)
-public let m_songOfDistressFatalRefund: Int32;
-
-@addField(NPCPuppet)
-public let m_songOfDistressRefundPlayer: wref<PlayerPuppet>;
+public let m_songOfDistressFatalGateway: ref<BlackwallGatewayCast>;
 
 @addField(TriggerAttackOnOwnerEffect)
 private let m_songOfDistressGatewayEffector: Bool;
 
 @addField(Attack_GameEffect)
-public let m_songOfDistressRefund: Int32;
+public let m_songOfDistressGatewayCast: ref<BlackwallGatewayCast>;
 
-@addField(Attack_GameEffect)
-public let m_songOfDistressRefundTarget: wref<NPCPuppet>;
-
-private func IsBlackwallGatewayAction(actionID: TweakDBID) -> Bool {
-  return actionID == t"QuickHack.BlackWallHack"
-    || actionID == t"QuickHack.BossBlackWallHack"
-    || actionID == t"QuickHack.ChimeraBlackWallHack"
-    || actionID == t"QuickHack.BlackwallHackBounce2"
-    || actionID == t"QuickHack.BlackwallHackBounce3"
-    || actionID == t"QuickHack.BlackwallHackBounce4"
-    || actionID == t"QuickHack.BlackwallHackBounce5"
-    || actionID == t"QuickHack.BlackwallHackBounce6";
+public func IsBlackwallGatewayAction(actionID: TweakDBID) -> Bool {
+  return actionID == t"QuickHack.BlackwallHackBounce6" || TDBID.IsValid(NextBlackwallContagionJump(actionID));
 }
 
 @wrapMethod(BaseScriptableAction)
@@ -73,12 +67,21 @@ public func PayCost(opt checkForOverclockedState: Bool) -> Bool {
 public func CompleteAction(gameInstance: GameInstance) -> Void {
   let spentRAM = this.m_songOfDistressRAMSpent;
   this.m_songOfDistressRAMSpent = 0.0;
-  if spentRAM > 0.0 {
-    let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as NPCPuppet;
-    if IsDefined(target) && !target.IsDead() {
-      target.m_songOfDistressPendingRefund = FloorF(spentRAM * 9.0 / 10.0);
-      // The vanilla status effects can dispatch the attack after CompleteAction returns.
-      target.m_songOfDistressRefundExpiresAt = EngineTime.ToFloat(GameInstance.GetSimTime(gameInstance)) + 5.0;
+  let actionID = this.GetObjectActionID();
+  if IsBlackwallGatewayAction(actionID) {
+    let player = this.GetExecutor() as PlayerPuppet;
+    if IsDefined(player) && (spentRAM > 0.0 || HasSongOfDistressEquipped(player)) {
+      let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as NPCPuppet;
+      if IsDefined(target) && !target.IsDead() {
+        let cast = new BlackwallGatewayCast();
+        cast.actionID = actionID;
+        cast.player = player;
+        cast.target = target;
+        cast.refund = FloorF(spentRAM * 9.0 / 10.0);
+        target.m_songOfDistressPendingGateway = cast;
+        // The vanilla status effects can dispatch the attack after CompleteAction returns.
+        target.m_songOfDistressGatewayExpiresAt = EngineTime.ToFloat(GameInstance.GetSimTime(gameInstance)) + 5.0;
+      };
     };
   };
   wrappedMethod(gameInstance);
@@ -94,18 +97,18 @@ protected func Initialize(record: TweakDBID, game: GameInstance, parentRecord: T
 @wrapMethod(TriggerAttackOnOwnerEffect)
 protected func RepeatedAction(owner: ref<GameObject>) -> Void {
   let target = owner as NPCPuppet;
-  if !this.m_songOfDistressGatewayEffector || !IsDefined(target) || target.m_songOfDistressPendingRefund <= 0 {
+  if !this.m_songOfDistressGatewayEffector || !IsDefined(target) || !IsDefined(target.m_songOfDistressPendingGateway) {
     wrappedMethod(owner);
     return;
   };
 
-  let refund = target.m_songOfDistressPendingRefund;
-  target.m_songOfDistressPendingRefund = 0;
-  if EngineTime.ToFloat(GameInstance.GetSimTime(owner.GetGame())) <= target.m_songOfDistressRefundExpiresAt {
-    target.m_songOfDistressPreparingRefund = refund;
+  let cast = target.m_songOfDistressPendingGateway;
+  target.m_songOfDistressPendingGateway = null;
+  if EngineTime.ToFloat(GameInstance.GetSimTime(owner.GetGame())) <= target.m_songOfDistressGatewayExpiresAt {
+    target.m_songOfDistressPreparingGateway = cast;
   };
   wrappedMethod(owner);
-  target.m_songOfDistressPreparingRefund = 0;
+  target.m_songOfDistressPreparingGateway = null;
 }
 
 @wrapMethod(RPGManager)
@@ -113,56 +116,57 @@ public final static func PrepareGameEffectAttack(gi: GameInstance, instigator: r
   let attack = wrappedMethod(gi, instigator, source, attackName, position, hitFlags, target, tickRateOverride);
   if attackName == t"Attacks.BlackwallHackAttack" && IsDefined(attack) {
     let npc = target as NPCPuppet;
-    if IsDefined(npc) && npc.m_songOfDistressPreparingRefund > 0 {
-      attack.m_songOfDistressRefund = npc.m_songOfDistressPreparingRefund;
-      attack.m_songOfDistressRefundTarget = npc;
+    if IsDefined(npc) && IsDefined(npc.m_songOfDistressPreparingGateway)
+      && npc.m_songOfDistressPreparingGateway.player == instigator {
+      attack.m_songOfDistressGatewayCast = npc.m_songOfDistressPreparingGateway;
     };
   };
   return attack;
 }
 
-@wrapMethod(StatPoolsManager)
-public final static func ApplyDamage(hitEvent: ref<gameHitEvent>, forReal: Bool, out valuesLost: array<SDamageDealt>) -> Void {
-  let target = hitEvent.target as NPCPuppet;
-  let canConfirmFatalHit = forReal && IsDefined(target) && !target.IsDead() && !target.IsAboutToDieOrDefeated();
-  wrappedMethod(hitEvent, forReal, valuesLost);
-  if !canConfirmFatalHit || !hitEvent.attackData.HasFlag(hitFlag.WasKillingBlow) {
-    return;
+@wrapMethod(DamageSystem)
+private final func ProcessInstantKill(hitEvent: ref<gameHitEvent>) -> Void {
+  let data = hitEvent.attackData;
+  if !hitEvent.projectionPipeline && data.HasFlag(hitFlag.Kill) {
+    let target = hitEvent.target as NPCPuppet;
+    if IsDefined(target) && !target.IsDead() && !target.IsAboutToDieOrDefeated() {
+      target.m_songOfDistressFatalGateway = null;
+      let attack = data.GetAttackDefinition() as Attack_GameEffect;
+      if IsDefined(attack) {
+        let cast = attack.m_songOfDistressGatewayCast;
+        if IsDefined(cast) && cast.target == target && cast.player == data.GetInstigator() {
+          // The gateway drains health through the instant-kill path, before ordinary damage is applied.
+          target.m_songOfDistressFatalGateway = cast;
+          target.m_songOfDistressGatewayExpiresAt = EngineTime.ToFloat(GameInstance.GetSimTime(target.GetGame())) + 5.0;
+          attack.m_songOfDistressGatewayCast = null;
+        };
+      };
+    };
   };
-
-  let attack = hitEvent.attackData.GetAttackDefinition() as Attack_GameEffect;
-  let player = hitEvent.attackData.GetInstigator() as PlayerPuppet;
-  if IsDefined(attack) && attack.m_songOfDistressRefundTarget == target && attack.m_songOfDistressRefund > 0
-    && IsDefined(player) && !hitEvent.attackData.HasFlag(hitFlag.Nonlethal) {
-    target.m_songOfDistressFatalRefund = attack.m_songOfDistressRefund;
-    target.m_songOfDistressRefundPlayer = player;
-    attack.m_songOfDistressRefund = 0;
-    attack.m_songOfDistressRefundTarget = null;
-  } else {
-    target.m_songOfDistressFatalRefund = 0;
-    target.m_songOfDistressRefundPlayer = null;
-  };
+  wrappedMethod(hitEvent);
 }
 
 @wrapMethod(NPCPuppet)
 protected cb func OnPotentialDeath(evt: ref<gamePotentialDeathEvent>) -> Bool {
-  if this.IsDefeatMechanicActive() && !this.IsAboutToDie() {
-    this.m_songOfDistressFatalRefund = 0;
-    this.m_songOfDistressRefundPlayer = null;
+  if this.IsDefeatMechanicActive() && !this.IsAboutToDie() && !this.IsDead() {
+    this.m_songOfDistressFatalGateway = null;
   };
   return wrappedMethod(evt);
 }
 
 @wrapMethod(NPCPuppet)
 protected cb func OnDeath(evt: ref<gameDeathEvent>) -> Bool {
-  let refund = this.m_songOfDistressFatalRefund;
-  let player = this.m_songOfDistressRefundPlayer;
-  this.m_songOfDistressFatalRefund = 0;
-  this.m_songOfDistressRefundPlayer = null;
-  if refund > 0 && IsDefined(player) && (!IsDefined(evt.instigator) || evt.instigator == player) {
-    GameInstance.GetStatPoolsSystem(player.GetGame()).RequestChangingStatPoolValue(
-      Cast<StatsObjectID>(player.GetEntityID()), gamedataStatPoolType.Memory, Cast<Float>(refund), player, false, false
-    );
+  let cast = this.m_songOfDistressFatalGateway;
+  this.m_songOfDistressFatalGateway = null;
+  if IsDefined(cast) && IsDefined(cast.player) && (!IsDefined(evt.instigator) || evt.instigator == cast.player)
+    && EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGame())) <= this.m_songOfDistressGatewayExpiresAt {
+    let player = cast.player;
+    if cast.refund > 0 {
+      GameInstance.GetStatPoolsSystem(player.GetGame()).RequestChangingStatPoolValue(
+        Cast<StatsObjectID>(player.GetEntityID()), gamedataStatPoolType.Memory, Cast<Float>(cast.refund), player, false, false
+      );
+    };
+    QueueBlackwallContagion(player, this, cast.actionID);
   };
   return wrappedMethod(evt);
 }
