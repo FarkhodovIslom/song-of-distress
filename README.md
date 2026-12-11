@@ -19,11 +19,14 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Cyberware RAM | Doubles permanent positive bonuses to maximum RAM from equipped implants |
 | Low RAM | +270% quickhack upload speed when an upload starts below 5 RAM |
 | Blackwall Gateway | A fatal hit refunds 90% of the RAM spent on that upload, rounded down |
+| Double Script | 25% chance after a manually uploaded quickhack to apply a random compatible script installed in the deck to the same target. The extra script is free. Cooldown is 45 seconds. |
 | Presentation | Custom inventory icon and the subtitle label `Nythera «Song of Distress»` |
 
 The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 16 RAM, perks, penalties, and temporary effects follow normal game rules.
 
 Each paid Blackwall Gateway jump uses its own RAM cost for the refund. Overclock health costs are excluded.
+
+Blackwall Gateway is excluded from Double Script. An extra script cannot trigger Double Script again. The cooldown starts when the extra script is applied and carries over when you save and reload.
 
 ## Installation
 

@@ -1,13 +1,17 @@
 module SongOfDistress
 
 public func HasSongOfDistressEquipped(player: wref<PlayerPuppet>) -> Bool {
+  return ItemID.IsValid(GetEquippedSongOfDistress(player));
+}
+
+public func GetEquippedSongOfDistress(player: wref<PlayerPuppet>) -> ItemID {
   if !IsDefined(player) {
-    return false;
+    return ItemID.None();
   };
 
   let equipment = EquipmentSystem.GetData(player);
   if !IsDefined(equipment) {
-    return false;
+    return ItemID.None();
   };
 
   let area = gamedataEquipmentArea.SystemReplacementCW;
@@ -16,9 +20,9 @@ public func HasSongOfDistressEquipped(player: wref<PlayerPuppet>) -> Bool {
   while index < slots {
     let item = equipment.GetItemInEquipSlot(area, index);
     if ItemID.IsValid(item) && ItemID.GetTDBID(item) == t"Items.SongOfDistress" {
-      return true;
+      return item;
     };
     index += 1;
   };
-  return false;
+  return ItemID.None();
 }
