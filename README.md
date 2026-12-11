@@ -17,7 +17,7 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Quickhack slots | 10 free slots plus the built-in `Blackwall Gateway` |
 | Overclock | Requires the standard Overclock perk |
 | Cyberware RAM | Doubles permanent positive bonuses to maximum RAM from equipped implants |
-| Presentation | Custom inventory icon and the subtitle label `Nythera "Song of Distress"` |
+| Presentation | Custom inventory icon and the subtitle label `Nythera «Song of Distress»` |
 
 The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 16 RAM, perks, penalties, and temporary effects follow normal game rules.
 

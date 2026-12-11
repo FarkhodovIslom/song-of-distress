@@ -85,7 +85,7 @@ private final func SpawnDialogLine(const lineData: script_ref<scnDialogLineData>
     };
     if ResolveNytheraSpeaker(player, speaker) {
       let nytheraLine = Deref(lineData);
-      nytheraLine.speakerName = "Nythera \"Song of Distress\"";
+      nytheraLine.speakerName = "Nythera «Song of Distress»";
       wrappedMethod(nytheraLine);
       return;
     };
