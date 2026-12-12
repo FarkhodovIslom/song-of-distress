@@ -11,7 +11,7 @@
 | Parameter | Value | Note |
 | --- | --- | --- |
 | Overclock | Yes | Inherited from the core |
-| Base RAM | 16 | Excludes implants and perks |
+| Base RAM | 18 | Excludes implants and perks |
 | Script slots | 10 | Excludes the built-in script |
 | Built-in script | `Blackwall Gateway` | Blackwall AI |
 | RAM scaling from implants | `×2` | Doubles qualifying permanent RAM bonuses from non-OS implants |

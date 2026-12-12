@@ -4,6 +4,7 @@ The mod targets Cyberpunk 2077 2.31 on PC with Phantom Liberty. Its item record 
 
 ## Current build
 
+- The deck provides 18 base RAM before bonuses. `d0312e4` removes the redundant Second Heart readiness check after the game has entered the resurrection state. Dead Man’s Switch still requires in-game verification.
 - `ffe666f` adds OS absorption. With Cyberware-EX, Song of Distress is the active deck in any OS slot. The first other installed OS is its donor. Its equipment packages retain their original IDs so the game can remove them through the normal unequip path. Sandevistan and Berserk use the donor’s original actions with Song of Distress as the source item.
 - A donor deck contributes RAM, buffer, built-in quickhacks, and programs installed in its own slots. Double Script can use installed programs from both decks, excluding Blackwall Gateway. The tooltip includes donor abilities and combines the base RAM and buffer of the two decks.
 - `f180806` fixes the packed resource paths and restores the 1080p icon texture. The archive includes both `en-us` and `ru-ru` descriptions, the atlas, and both icon textures under `song_of_distress/`. ArchiveXL resolves the localized item description through `SongOfDistress_Description`.

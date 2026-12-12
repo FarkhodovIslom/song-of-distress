@@ -11,7 +11,7 @@
 | Parametr | Qiymati | Izoh |
 | --- | --- | --- |
 | Sozlash (Overclock) | Ha | Yadrodan meros qolgan |
-| Asosiy RAM | 16 | Implantlar va perks hisobga olinmaydi |
+| Asosiy RAM | 18 | Implantlar va perks hisobga olinmaydi |
 | Skript uyalari | 10 | O'rnatilgan skript hisobga olinmaydi |
 | O'rnatilgan skript | `Blackwall Gateway` | Blackwall sun'iy intellekti |
 | Implantlardan RAM masshtabi | `×2` | OS slotidan tashqaridagi implantlarning mos doimiy RAM bonuslari ikki barobar oshiriladi |

@@ -13,7 +13,7 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Feature | Value |
 | --- | --- |
 | Cyberdeck tier | 5++ |
-| Base RAM | 16 |
+| Base RAM | 18 |
 | Quickhack slots | 10 free slots plus the built-in `Blackwall Gateway` |
 | Overclock | Requires the standard Overclock perk |
 | Cyberware RAM | Doubles permanent positive bonuses to maximum RAM from equipped implants |
@@ -26,7 +26,7 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Dead Man's Switch | After Second Heart revives V, triggers Kerenzikov and its normal cooldown, then sends a free Blackwall Gateway wave at hostile enemies fighting V within 75 m. Cooldown is 150 seconds and starts when the chain begins. |
 | Presentation | Custom inventory icon and the subtitle label `Nythera «Song of Distress»` |
 
-The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 16 RAM, perks, penalties, and temporary effects follow normal game rules.
+The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 18 RAM, perks, penalties, and temporary effects follow normal game rules.
 
 Each paid Blackwall Gateway jump uses its own RAM cost for the refund. Overclock health costs are excluded. Contagion stops if there is no eligible target or the next jump costs more RAM than is available, even during Overclock.
 

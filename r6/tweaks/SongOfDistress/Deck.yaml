@@ -20,5 +20,5 @@ SongOfDistress.BaseRAM:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Memory
   modifierType: Additive
-  value: 16.0
+  value: 18.0
 
