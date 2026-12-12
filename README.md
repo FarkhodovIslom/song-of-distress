@@ -32,10 +32,6 @@ Each paid Blackwall Gateway jump uses its own RAM cost for the refund. Overclock
 
 Blackwall Gateway is excluded from Double Script. An extra script cannot trigger Double Script again. The cooldown starts when the extra script is applied and carries over when you save and reload.
 
-With Cyberware-EX, Song of Distress can absorb one other installed OS. The donor's passive effects apply once and its Sandevistan or Berserk mode keeps its original duration, recharge, and activation rules. A donor cyberdeck contributes its RAM, buffer, built-in quickhacks, and installed programs. Install programs into the slots on either deck to make them available to Song of Distress.
-
-If several other OS implants are installed, the first occupied slot besides Song of Distress is the donor. The donor stays equipped and counts toward cyberware capacity. Removing or replacing it updates the absorbed effects.
-
 ## Installation
 
 You need **Cyberpunk 2077 2.31**, **Phantom Liberty**, and versions of [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases), and [redscript](https://github.com/jac3km4/redscript/releases) that support 2.31. Viktor Vektor sells the deck through the normal ripperdoc interface. [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases) can also grant it through the console.

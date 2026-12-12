@@ -13,15 +13,6 @@ private func IsGatewayQuickhack(record: wref<ObjectAction_Record>) -> Bool {
 
 private func GetInstalledQuickhacks(player: wref<PlayerPuppet>, deck: ItemID) -> array<wref<ObjectAction_Record>> {
   let installed: array<wref<ObjectAction_Record>>;
-  CollectInstalledQuickhacks(player, deck, installed);
-  let donor = GetAbsorbedOS(player);
-  if ItemID.IsValid(donor) && EquipmentSystem.IsItemCyberdeck(donor) {
-    CollectInstalledQuickhacks(player, donor, installed);
-  };
-  return installed;
-}
-
-private func CollectInstalledQuickhacks(player: wref<PlayerPuppet>, deck: ItemID, out installed: array<wref<ObjectAction_Record>>) -> Void {
   for slot in ItemModificationSystem.GetAllSlots(player, deck) {
     if ItemID.IsValid(slot.installedPart) && InventoryDataManagerV2.IsProgramSlot(slot.slotID) {
       let item = RPGManager.GetItemRecord(slot.installedPart);
@@ -29,13 +20,14 @@ private func CollectInstalledQuickhacks(player: wref<PlayerPuppet>, deck: ItemID
         let records: array<wref<ObjectAction_Record>>;
         item.ObjectActions(records);
         for record in records {
-          if IsDefined(record) && !IsGatewayQuickhack(record) && !ArrayContains(installed, record) {
+          if IsDefined(record) && !IsGatewayQuickhack(record) {
             ArrayPush(installed, record);
           };
         };
       };
     };
   };
+  return installed;
 }
 
 private func GetTargetQuickhacks(player: wref<PlayerPuppet>, target: wref<GameObject>) -> array<ref<ScriptableDeviceAction>> {
