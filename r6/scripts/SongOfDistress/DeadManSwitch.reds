@@ -12,9 +12,7 @@ private func IsDeadManSwitchReady(player: wref<PlayerPuppet>) -> Bool {
 
   let stats = GameInstance.GetStatsSystem(player.GetGame());
   let playerID = Cast<StatsObjectID>(player.GetEntityID());
-  return stats.GetStatValue(playerID, gamedataStatType.HasSecondHeart) > 0.0
-    && stats.GetStatValue(playerID, gamedataStatType.HasKerenzikov) > 0.0
-    && !StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.SecondHeartCooldown")
+  return stats.GetStatValue(playerID, gamedataStatType.HasKerenzikov) > 0.0
     && !StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.KerenzikovCooldown")
     && !StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.KerenzikovPlayerBuff")
     && !StatusEffectSystem.ObjectHasStatusEffect(player, t"SongOfDistress.DeadManSwitchCooldown");
@@ -23,9 +21,13 @@ private func IsDeadManSwitchReady(player: wref<PlayerPuppet>) -> Bool {
 @wrapMethod(ResurrectEvents)
 protected func OnEnter(stateContext: ref<StateContext>, scriptInterface: ref<StateGameScriptInterface>) -> Void {
   let player = scriptInterface.executionOwner as PlayerPuppet;
-  if IsDeadManSwitchReady(player) {
-    player.m_songOfDistressDeadManSwitchArmed = true;
-    StatusEffectHelper.ApplyStatusEffect(player, t"SongOfDistress.DeadManSwitchCooldown", player.GetEntityID());
+  // Entering this state means the game has already accepted Second Heart.
+  // Its readiness is consumed by the resurrection and does not gate this chain.
+  if IsDefined(player) {
+    player.m_songOfDistressDeadManSwitchArmed = IsDeadManSwitchReady(player);
+    if player.m_songOfDistressDeadManSwitchArmed {
+      StatusEffectHelper.ApplyStatusEffect(player, t"SongOfDistress.DeadManSwitchCooldown", player.GetEntityID());
+    };
   };
   wrappedMethod(stateContext, scriptInterface);
 }
