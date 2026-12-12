@@ -38,11 +38,11 @@ Blackwall Gateway исключён из «Двойного скрипта». Д�
 
 ## Установка
 
-Нужны **Cyberpunk 2077 2.31**, **Phantom Liberty** и совместимые с 2.31 версии [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases) и [redscript](https://github.com/jac3km4/redscript/releases). Для выдачи деки через консоль понадобится [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases).
+Нужны **Cyberpunk 2077 2.31**, **Phantom Liberty** и совместимые с 2.31 версии [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases) и [redscript](https://github.com/jac3km4/redscript/releases). Деку можно купить у Виктора Вектора через обычное меню рипера. Для выдачи через консоль понадобится [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases).
 
 1. Закройте игру.
 2. Скопируйте папки `archive` и `r6` из репозитория в корневую папку игры, объединив их с существующими.
-3. Запустите игру и загрузите сохранение. Откройте консоль CET и выполните:
+3. Запустите игру, загрузите сохранение и купите **Song of Distress** у Виктора Вектора. Либо откройте консоль CET и выполните:
 
    ```lua
    Game.AddToInventory("Items.SongOfDistress", 1)

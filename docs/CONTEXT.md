@@ -17,6 +17,7 @@ The mod targets Cyberpunk 2077 2.31 on PC with Phantom Liberty. Its item record 
 
 ## Validation and release
 
+- Viktor Vektor sells the deck via his normal cyberware stock using the inherited vendor pricing. The vendor script also populates already visited shops. Verify appearance, price, and purchase in game.
 - The user confirmed the original 2× RAM bonus from qualifying implants in game. Donor OS RAM is separate from that multiplier.
 - The absorption build and corrected archive are installed locally. REDscript compiled with the installed Cyberware-EX 1.5.6 and in a separate build without Cyberware-EX. The installed archive matches the repository.
 - Gameplay checks still open include Sandevistan and Berserk activation and recharge, two cyberdecks in either slot order, donor replacement or removal, save and reload with a donor equipped, and the updated tooltip and icon. Dead Man’s Switch still needs a recorded in-game check of the Second Heart → Kerenzikov → Gateway sequence, the 75 m radius, and the 150 s cooldown.

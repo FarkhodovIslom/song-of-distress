@@ -38,11 +38,11 @@ If several other OS implants are installed, the first occupied slot besides Song
 
 ## Installation
 
-You need **Cyberpunk 2077 2.31**, **Phantom Liberty**, and versions of [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases), and [redscript](https://github.com/jac3km4/redscript/releases) that support 2.31. Install [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases) to obtain the deck from the console.
+You need **Cyberpunk 2077 2.31**, **Phantom Liberty**, and versions of [RED4ext](https://github.com/WopsS/RED4ext/releases), [TweakXL](https://github.com/psiberx/cp2077-tweak-xl/releases), [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases), and [redscript](https://github.com/jac3km4/redscript/releases) that support 2.31. Viktor Vektor sells the deck through the normal ripperdoc interface. [Cyber Engine Tweaks (CET)](https://github.com/maximegmd/CyberEngineTweaks/releases) can also grant it through the console.
 
 1. Close the game.
 2. Copy the `archive` and `r6` folders into the game directory and merge them with the existing folders.
-3. Start the game and load a save. Open the CET console and run:
+3. Start the game, load a save, and buy **Song of Distress** from Viktor Vektor. Alternatively, use the CET console:
 
    ```lua
    Game.AddToInventory("Items.SongOfDistress", 1)
