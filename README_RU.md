@@ -62,6 +62,8 @@ WolvenKit нужен для редактирования и сборки рес�
 
 [Русский](docs/SPECS_RU.md) · [English](docs/SPECS.md) · [O‘zbekcha](docs/SPECS_UZ.md)
 
+Текущая сборка и незавершённые игровые проверки описаны в [контексте разработки](docs/CONTEXT.md).
+
 ## Лицензия
 
 [MIT](LICENSE)

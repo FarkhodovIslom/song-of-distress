@@ -62,6 +62,8 @@ WolvenKit is used to edit and build these assets. The packed archive is ready to
 
 [English](docs/SPECS.md) · [Русский](docs/SPECS_RU.md) · [O‘zbekcha](docs/SPECS_UZ.md)
 
+[Development context](docs/CONTEXT.md) records the latest build and open playtests.
+
 ## License
 
 [MIT](LICENSE)

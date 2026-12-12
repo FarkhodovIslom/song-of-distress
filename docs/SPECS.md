@@ -4,7 +4,7 @@
 - **Firmware header (lore):** `Nythera`
 - **Slot:** Operating System (OS)
 - **Cyberdeck core:** `Militech Canto Mk.6`
-- **Status:** characteristics are finalized
+- **Status:** implemented features and planned balance changes
 
 ## Base Parameters
 
@@ -14,8 +14,15 @@
 | Base RAM | 16 | Excludes implants and perks |
 | Script slots | 10 | Excludes the built-in script |
 | Built-in script | `Blackwall Gateway` | Blackwall AI |
-| RAM scaling from implants | `×2` | Only the base implant contribution to RAM is doubled |
-| Bonus to implant limit | `×2` of top-tier Berserk / Sandevistan | Calculated from the reference OS bonus in version 2.x |
+| RAM scaling from implants | `×2` | Doubles qualifying permanent RAM bonuses from non-OS implants |
+| Bonus to implant limit | `×2` of top-tier Berserk / Sandevistan | Planned balance change |
+
+## OS Absorption with Cyberware-EX
+
+- With Song of Distress equipped, the first other installed OS in slot order becomes the donor. It stays installed and counts toward cyberware capacity.
+- The donor contributes its passive bonuses and unique effects once. Sandevistan and Berserk retain their native duration, recharge, and activation conditions.
+- A donor cyberdeck adds its RAM, buffer, built-in quickhacks, and installed programs. Edit its program slots on the donor. Song of Distress remains the active cyberdeck, and duplicate quickhacks use the higher priority action.
+- Removing or replacing the donor updates the inherited effects. Absorption requires Cyberware-EX.
 
 ## Passives and Cooldowns
 
@@ -41,6 +48,6 @@
 
 - **Rounding of `90%`:** compute `Floor(spentRam * 0.9)` from a snapshot of the actual spend.
 - **Stopping `Blackwall Contagion`:** interrupt the chain on insufficient RAM instead of pushing the resource into a negative value.
-- **Slots for the random script:** read only the deck's equipped scripts and exclude `Blackwall Gateway` before rolling.
+- **Slots for the random script:** read installed programs from Song of Distress and the donor cyberdeck, if equipped. Exclude `Blackwall Gateway` before rolling.
 - **Kerenzikov without a dash:** apply the time-slow effect forcibly and trigger the implant's regular cooldown separately.
 - **Cooldown timers:** bind them to game time so that save/load does not reset the recharge.
