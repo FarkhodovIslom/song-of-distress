@@ -1,0 +1,26 @@
+SongOfDistress.DeadManSwitchGateway:
+  $base: QuickHack.BlackWallHack
+  startEffects:
+    - !remove QuickHack.BlackWallHack_inline0
+  completionEffects:
+    - !remove QuickHack.BlackWallHack_inline3
+
+SongOfDistress.DeadManSwitchCooldown:
+  $type: gamedataStatusEffect_Record
+  duration: SongOfDistress.DeadManSwitchCooldownDuration
+  maxStacks: RTDB.StatusEffect_inline0
+  statusEffectType: BaseStatusEffectTypes.Misc
+  dynamicDuration: false
+  isAffectedByTimeDilationNPC: false
+  isAffectedByTimeDilationPlayer: false
+  removeAllStacksWhenDurationEnds: true
+  savable: true
+
+SongOfDistress.DeadManSwitchCooldownDuration:
+  $type: gamedataStatModifierGroup_Record
+  statModsLimit: -1
+  statModifiers:
+    - $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.MaxDuration
+      value: 150.0

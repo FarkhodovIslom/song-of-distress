@@ -23,6 +23,7 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Blackwall Contagion | After a Gateway kill, jumps up to five times within 15 m of the last victim. Each jump spends RAM. The 120-second cooldown starts on the first paid jump. |
 | Emergency Synapse Burnout | An enemy hit that takes V from at least 25% health to below 25% instantly applies Tier 5 Synapse Burnout to the attacker for free. Cooldown is 55 seconds. |
 | Emergency Memory Wipe | When an eligible enemy's detection rises above 50%, instantly applies Tier 4 Memory Wipe to that enemy for free. Cooldown is 125 seconds and starts on a successful cast. |
+| Dead Man's Switch | After Second Heart revives V, triggers Kerenzikov and its normal cooldown, then sends a free Blackwall Gateway wave at hostile enemies fighting V within 75 m. Cooldown is 150 seconds and starts when the chain begins. |
 | Presentation | Custom inventory icon and the subtitle label `Nythera «Song of Distress»` |
 
 The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 16 RAM, perks, penalties, and temporary effects follow normal game rules.
