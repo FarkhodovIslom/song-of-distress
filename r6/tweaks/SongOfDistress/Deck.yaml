@@ -1,7 +1,7 @@
 Items.SongOfDistress:
   $base: Items.HauntedCyberdeck_LegendaryPlusPlus
   displayName: LocKey#SongOfDistress_Name
-  localizedDescription: LocKey#SongOfDistress_Firmware
+  localizedDescription: LocKey#SongOfDistress_Description
   blueprint: SongOfDistress.DeckBlueprint
   icon:
     atlasResourcePath: song_of_distress\ui\deck.inkatlas

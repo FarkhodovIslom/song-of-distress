@@ -26,8 +26,8 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "primaryKey": "0",
-              "secondaryKey": "SongOfDistress_Firmware",
-              "femaleVariant": "Прошивка: Nythera",
+              "secondaryKey": "SongOfDistress_Description",
+              "femaleVariant": "Прошивка Nythera · базовая RAM 16 · 10 слотов скриптов (плюс встроенный Gateway).\nRAM от имплантов ×2; при RAM <5 скорость загрузки +270%. Убийство через Gateway возвращает 90% потраченной RAM.\n«Двойной скрипт»: шанс 25%, КД 45 с. Blackwall Contagion: до 5 целей, 15 м, КД 120 с.\n«Плавление синапсов»: срабатывает ниже 25% HP, КД 55 с. «Амнезия»: обнаружение выше 50%, КД 125 с.\nDead Man’s Switch: после «Второго сердца» запускает Керензиков и волну Gateway по атакующим врагам в радиусе 75 м, КД 150 с.",
               "maleVariant": ""
             }
           ]

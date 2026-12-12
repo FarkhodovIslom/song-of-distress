@@ -26,8 +26,8 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "primaryKey": "0",
-              "secondaryKey": "SongOfDistress_Firmware",
-              "femaleVariant": "Firmware: Nythera",
+              "secondaryKey": "SongOfDistress_Description",
+              "femaleVariant": "Nythera firmware · 16 base RAM · 10 quickhack slots (plus built-in Gateway).\nCyberware RAM bonuses ×2; upload speed +270% below 5 RAM. Gateway kills refund 90% of the RAM spent.\nDouble Script: 25% chance · 45 s cooldown. Blackwall Contagion: up to 5 targets · 15 m · 120 s cooldown.\nSynapse Burnout: triggers below 25% HP · 55 s cooldown. Memory Wipe: detection above 50% · 125 s cooldown.\nDead Man’s Switch: Second Heart triggers Kerenzikov, then a Gateway wave against attackers within 75 m · 150 s cooldown.",
               "maleVariant": ""
             }
           ]
